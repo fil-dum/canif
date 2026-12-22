@@ -2,7 +2,7 @@
 
 A Mac app that brings small tools together around the notch: music, calendar, dictation, a shelf for files, volume, mouse. Everything lives in a black island attached to the notch, and opens with a click. (*Canif* is French for pocketknife.)
 
-![Claude Code and music, open in the island](design/apercu.png)
+https://github.com/user-attachments/assets/a5b0c76b-56de-45ee-adb3-27cd2249bfcd
 
 ## What it does
 
@@ -17,6 +17,8 @@ A Mac app that brings small tools together around the notch: music, calendar, di
 - **Keep Awake.** For 30 minutes, 1 hour, 2 hours, or with no limit.
 - **Scrolling.** Smooth scrolling for an ordinary mouse wheel, with per-app settings.
 - **Buttons.** One action per mouse button or key, including the special buttons on Logitech mice.
+
+![Claude Code and music, open in the island](design/apercu.png)
 
 Turn each tool on or off and adjust it in the settings. The interface follows your Mac's language, in English or French.
 
