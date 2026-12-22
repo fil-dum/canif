@@ -6,6 +6,8 @@ phases).
 
 ## What gets handled
 - A wheel notch (a non-continuous event). Continuous scrolling (trackpad, Magic Mouse) goes through as is.
+- Notches from Logi Options+ too, although it marks them continuous (one event per notch, no phase). Its
+  thumb wheel goes through as is.
 - The target app uses its own settings if it's in the list. In "Only in these apps" mode, an app that isn't
   in the list receives the notches as is (no smoothing, no reversing).
 

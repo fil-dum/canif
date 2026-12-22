@@ -12,6 +12,7 @@ public final class ScrollEngine {
     private var source: CFRunLoopSource?
     private var hotkeys = ScrollHotkeys()
     private lazy var frames = ScrollFrames()
+    private let origin = WheelOrigin()
     /// Réglages du dernier cran lissé: la touche de bascule s'y lit pendant le mouvement.
     private var lastSettings: ScrollSettings?
     /// Identifiant des événements envoyés par canif.
@@ -115,8 +116,8 @@ public final class ScrollEngine {
 
     /// Vrai si le cran est pris en charge (l'événement d'origine ne passe pas tel quel).
     private func scroll(_ event: CGEvent) -> Bool {
-        guard event.getIntegerValueField(.scrollWheelEventIsContinuous) == 0,
-              event.getIntegerValueField(.eventSourceUserData) != Self.marker else { return false }
+        guard event.getIntegerValueField(.eventSourceUserData) != Self.marker,
+              origin.isNotch(event) else { return false }
         onWheel?()
         let app = ScrollTarget.app(for: event)
         guard var settings = store.effectiveSettings(for: app) else { return false }
