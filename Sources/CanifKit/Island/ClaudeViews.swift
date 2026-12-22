@@ -12,7 +12,7 @@ enum ClaudeColor {
 
 extension ClaudeState {
     /// La musique qui joue: sa pochette prend alors la droite de l'île.
-    private var playing: MusicState? { music?.track?.isPlaying == true ? music : nil }
+    private var playing: MusicState? { music?.isShowing == true ? music : nil }
 
     /// La gauche de l'île: les billes dès qu'une session travaille, toujours là et nulle part
     /// ailleurs; sinon ce qui attend. La clé reste la même tant que les billes y sont: elles ne
@@ -488,7 +488,7 @@ struct ClaudePanel: View {
 
     init(state: ClaudeState) {
         self.state = state
-        _layout = State(initialValue: state.music?.track?.isPlaying == true ? .music : state.calendar?.today.isEmpty == false ? .day : .limits)
+        _layout = State(initialValue: state.music?.isShowing == true ? .music : state.calendar?.today.isEmpty == false ? .day : .limits)
     }
 
     var body: some View {

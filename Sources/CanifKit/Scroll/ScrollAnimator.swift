@@ -1,7 +1,7 @@
 import Foundation
 
 /// Le lissage d'un axe, image par image. Modèle tiré des mesures de la référence (voir
-/// `docs/defilement.md`): chaque cran ajoute sa distance à une cible; une première position suit la
+/// `docs/scrolling.md`): chaque cran ajoute sa distance à une cible; une première position suit la
 /// cible, une seconde suit la première; l'écart de la seconde d'une image à l'autre est envoyé, tronqué
 /// au pixel, s'il atteint la zone morte. Ce qui n'est pas envoyé est perdu.
 public struct ScrollAnimator: Sendable {

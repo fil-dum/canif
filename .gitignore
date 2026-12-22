@@ -3,3 +3,9 @@ build/
 .reference/
 .DS_Store
 .swiftpm/
+
+# La vidéo de démo: les films et les images rendues (design/demo/rendre.mjs).
+design/demo/*.mp4
+design/demo/images
+design/demo/stills
+design/demo/chrome

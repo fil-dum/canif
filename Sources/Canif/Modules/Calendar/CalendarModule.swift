@@ -108,7 +108,7 @@ final class CalendarModule: CanifModule {
 
     /// La pochette remplace le pictogramme dès que la musique joue.
     private func followMusic() {
-        withObservationTracking { _ = state.music?.track?.isPlaying } onChange: { [weak self] in
+        withObservationTracking { _ = state.music?.isShowing } onChange: { [weak self] in
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     guard let self, self.isRunning else { return }

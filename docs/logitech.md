@@ -1,66 +1,64 @@
-# Souris Logitech (HID++) dans canif
+# Logitech mice (HID++) in canif
 
-Écrit pour canif à partir du protocole HID++ 2.0 de Logitech (documentation publique).
+Written for canif from Logitech's HID++ 2.0 protocol (public documentation).
 
-## Ce qui est lu et changé sur la souris
-- Liens: l'interface fournisseur d'une souris en Bluetooth (page 0xFF43) ou d'un récepteur USB
-  (page 0xFF00), ouverte sans exclusivité. Il faut la permission Surveillance des entrées.
-- Une souris directe répond au numéro 0xFF. Un récepteur répond en HID++ 1.0: canif active ses
-  avis de connexion (registre 0x00), lui demande de signaler les souris déjà là (registre 0x02) et
-  sonde les emplacements 1 à 6. L'avis 0x41 dit qu'une souris arrive ou s'en va.
-- Au démarrage: version du protocole, nom (0x0005), liste des contrôles (0x1B04, fonction 1) et
-  leur état de détournement (fonction 2).
-- Détournement temporaire (0x1B04, fonction 3) des seuls contrôles voulus: ceux des liaisons
-  actives et des touches de défilement (globales et par app, module Défilement en marche). Pendant
-  un enregistrement, tous les contrôles détournables. Les deux boutons principaux jamais.
-- Une seule mise à jour des détournements à la fois; ce qui est voulu est relu après chaque
-  réponse. Un échec est réessayé (3 fois, à 1 s d'écart); une souris qui ne répond pas au
-  démarrage aussi (2 fois).
-- canif note les contrôles qu'il détourne (`logitech.diverted`). Au démarrage, un détournement
-  temporaire noté vient d'un canif arrêté net: il est rendu ou repris. Un détournement non noté, un
-  détournement permanent ou une nouvelle fonction est le réglage d'une autre app: canif n'y touche
-  pas tant qu'aucune liaison ne le demande.
-- Les identifiants logiciels de canif tournent de 0x09 à 0x0E: une réponse en retard n'est jamais
-  prise pour la suivante, et une réponse avec un autre identifiant vient d'une autre app.
-- Récepteur: le registre 0x00 est lu, puis les avis de connexion y sont ajoutés (les réglages des
-  autres apps restent).
-- Les appuis arrivent par l'événement 0 de 0x1B04 (liste des contrôles appuyés): canif en tire
-  appuis et relâchements.
-- La souris se reconnecte (événement de 0x1D4B, avis 0x41, réveil du Mac): canif refait ses
-  détournements. À l'arrêt du module ou de canif (y compris par kill ou Ctrl-C), tous les
-  contrôles sont rendus, même ceux dont le détournement n'a pas eu de réponse, et un bouton tenu
-  est relâché.
-- Le module Logitech tourne avec le module Boutons: sans lui, une touche de défilement sur un
-  bouton Logitech ne fait rien.
+## What is read and changed on the mouse
+- Links: the vendor interface of a Bluetooth mouse (page 0xFF43) or of a USB receiver (page 0xFF00), opened
+  without exclusive access. Requires the Input Monitoring permission.
+- A directly connected mouse answers to number 0xFF. A receiver answers in HID++ 1.0: canif turns on its
+  connection notices (register 0x00), asks it to report the mice already there (register 0x02) and probes
+  slots 1 to 6. Notice 0x41 says that a mouse arrives or leaves.
+- On start: protocol version, name (0x0005), list of controls (0x1B04, function 1) and their diversion state
+  (function 2).
+- Temporary diversion (0x1B04, function 3) of only the controls needed: those of active bindings and of
+  scrolling keys (global and per app, while the Scrolling module runs). While recording, every control that
+  can be diverted. Never the two main buttons.
+- One diversion update at a time; what is needed is read again after each answer. A failure is retried
+  (3 times, 1 s apart); so is a mouse that doesn't answer on start (2 times).
+- canif keeps a note of the controls it diverts (`logitech.diverted`). On start, a temporary diversion in
+  that note comes from a canif that was stopped abruptly: it is given back or taken over. A diversion that
+  isn't in the note, a permanent diversion or a new function is another app's setting: canif doesn't touch it
+  until a binding asks for it.
+- canif's software identifiers rotate from 0x09 to 0x0E: a late answer is never mistaken for the next one,
+  and an answer with another identifier comes from another app.
+- Receiver: register 0x00 is read, then the connection notices are added to it (other apps' settings stay).
+- Presses arrive through event 0 of 0x1B04 (the list of pressed controls): canif derives presses and releases
+  from it.
+- When the mouse reconnects (0x1D4B event, notice 0x41, Mac waking up), canif sets its diversions again. When
+  the module or canif stops (including by kill or Ctrl-C), all controls are given back, even those whose
+  diversion got no answer, and a held button is released.
+- The Logitech module runs with the Buttons module: without it, a scrolling key on a Logitech button does
+  nothing.
 
-## Codes des liaisons (`buttonBindings`)
-- Gestes 0x00C3 → 1000, molette 0x00C4 → 1001, geste virtuel 0x00D7 → 1002, gauche 0x0050 → 1003,
-  droite 0x0051 → 1004, milieu 0x0052 → 1005, précédent 0x0053 → 1006, suivant 0x0056 → 1007.
-- Les autres: 2000 + CID (Emoji de la POP Mouse: 0x0108 → 2264).
-- Équivalents standard: milieu → bouton 2, précédent → 3, suivant → 4.
+## Binding codes (`buttonBindings`)
+- Gestures 0x00C3 → 1000, wheel 0x00C4 → 1001, virtual gesture 0x00D7 → 1002, left 0x0050 → 1003,
+  right 0x0051 → 1004, middle 0x0052 → 1005, back 0x0053 → 1006, forward 0x0056 → 1007.
+- Others: 2000 + CID (the POP Mouse's Emoji button: 0x0108 → 2264).
+- Standard equivalents: middle → button 2, back → 3, forward → 4.
 
-## Un appui
-1. Le moteur des boutons d'abord (liaison, ou enregistrement en cours). Une action « Logitech »
-   s'exécute sur la souris qui a reçu l'appui.
-2. Sinon, une touche de défilement de l'app sous le pointeur.
-3. Sinon, un contrôle qui a un équivalent standard redevient ce clic, à la position actuelle du
-   pointeur.
-Le relâchement va toujours là où est allé l'appui.
+## A press
+1. The button engine first (binding, or recording in progress). A "Logitech" action runs on the mouse that
+   received the press.
+2. Otherwise, a scrolling key of the app under the pointer.
+3. Otherwise, a control that has a standard equivalent becomes that click again, at the pointer's current
+   position.
+The release always goes where the press went.
 
-## Actions Logitech (d'après le protocole)
-- SmartShift (0x2111, sinon 0x2110): roue libre ↔ crans.
-- Sensibilité (0x2201): valeur suivante ou précédente de la liste de la souris, en revenant au
-  début; une plage donne les paliers usuels qu'elle contient.
-- Appareil 1 à 3 (0x1814): sans attendre de réponse.
-- Molette fine et sens de la molette (0x2121, bits 0x02 et 0x04). Molette du pouce (0x2150).
-- Vitesse du pointeur (0x2205): 50, 75, 100, 125, 150 %.
-- Un court message dans l'île dit le nouvel état. Une souris sans la fonction: « … n'a pas … ».
+## Logitech actions (from the protocol)
+- SmartShift (0x2111, otherwise 0x2110): free-spin ↔ ratchet.
+- Sensitivity (0x2201): next or previous value in the mouse's list, wrapping around; a range gives the usual
+  steps it contains.
+- Device 1 to 3 (0x1814): without waiting for an answer.
+- Fine wheel and wheel direction (0x2121, bits 0x02 and 0x04). Thumb wheel (0x2150).
+- Pointer speed (0x2205): 50, 75, 100, 125, 150%.
+- A short message in the island gives the new state. If the mouse doesn't have the function, the message says
+  so.
 
-## Avis de la page Boutons
-- Autre app: un détournement permanent ou une nouvelle fonction, ou une autre app qui détourne un
-  contrôle que canif n'a pas.
-- Bouton disputé: une autre app retire le détournement de canif 3 fois en 10 s; canif cesse de
-  le reprendre jusqu'au prochain changement de liaisons (de n'importe quel bouton). Message dans l'île.
-- L'avis « autre app » disparaît quand l'autre app rend le bouton.
-- Bouton standard disponible: milieu, précédent, suivant (le bouton propose de passer la liaison).
-- Bluetooth sans équivalent standard: avis, et un message dans l'île à la création de la liaison.
+## Notices on the Buttons page
+- Another app: a permanent diversion or a new function, or another app diverting a control that canif doesn't
+  have.
+- Contested button: another app removes canif's diversion 3 times in 10 s; canif stops taking it back until
+  bindings change (for any button). Message in the island.
+- The "another app" notice goes away when the other app gives the button back.
+- Standard button available: middle, back, forward (the button offers to move the binding).
+- Bluetooth without a standard equivalent: a notice, and a message in the island when the binding is created.

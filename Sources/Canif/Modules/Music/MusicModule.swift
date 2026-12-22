@@ -112,6 +112,8 @@ final class MusicModule: CanifModule {
         let island = AppState.shared.island
         let isHidden = hidesWithApp && state.track?.app != nil
             && NSWorkspace.shared.frontmostApplication?.bundleIdentifier == state.track?.app
+        // Claude et le calendrier montrent aussi la pochette: ils lisent cet état.
+        if state.isHidden != isHidden { state.isHidden = isHidden }
         if state.track != nil, !isIdle, !isHidden { island.set(state.activity) } else { island.remove("music") }
         updateLevels()
     }

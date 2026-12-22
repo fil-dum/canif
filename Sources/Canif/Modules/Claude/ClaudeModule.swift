@@ -194,7 +194,7 @@ final class ClaudeModule: CanifModule {
     /// La pochette prend la place des billes dès que la musique joue.
     private func followMusic() {
         let music = AppState.shared.module(MusicModule.self)?.state
-        withObservationTracking { _ = music?.track?.isPlaying } onChange: { [weak self] in
+        withObservationTracking { _ = music?.isShowing } onChange: { [weak self] in
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     guard let self, self.isRunning else { return }

@@ -9,6 +9,11 @@ public final class MusicState {
     public enum FirstButton: String, CaseIterable, Sendable { case favorite, shuffle, `repeat`, copy }
 
     public private(set) var track: Track?
+    /// L'app de musique est devant et le réglage demande alors de la cacher: ni pochette ni lecteur,
+    /// même à côté de Claude ou du calendrier.
+    public var isHidden = false
+    /// La musique joue et peut paraître dans l'île.
+    public var isShowing: Bool { track?.isPlaying == true && !isHidden }
     public private(set) var artwork: NSImage?
     public private(set) var palette = ArtworkPalette.gray
     /// -1 après « précédent », 1 sinon: le sens du pivot de la pochette.

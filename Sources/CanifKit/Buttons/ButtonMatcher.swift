@@ -27,7 +27,7 @@ public struct ButtonPress: Hashable, Sendable {
     }
 }
 
-/// Choisit la liaison d'un appui (mesuré, voir `docs/boutons.md`).
+/// Choisit la liaison d'un appui (mesuré, voir `docs/buttons.md`).
 public enum ButtonMatcher {
     /// La liaison activée qui répond à l'appui, ou nil.
     /// - Un déclencheur répond si ses touches de modification sont toutes tenues (d'autres peuvent

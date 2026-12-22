@@ -81,7 +81,11 @@ scripts/bundle.sh release
 
 The app is assembled in `build/Canif.app`. The script signs it with the "Canif Dev" identity if it's in your keychain, and with an ad hoc signature otherwise: in that case, macOS asks for Accessibility again after every build, and built-in updates don't work.
 
-Run the tests with `scripts/test.sh`. Mouse behavior is described in detail in [docs/defilement.md](docs/defilement.md) (scrolling), [docs/boutons.md](docs/boutons.md) (buttons) and [docs/logitech.md](docs/logitech.md). These documents and the code comments are in French.
+Run the tests with `scripts/test.sh`. Mouse behavior is described in detail in the documents on [scrolling](docs/scrolling.md), [buttons](docs/buttons.md) and [Logitech mice](docs/logitech.md).
+
+## Contributing
+
+Ideas, bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up the project, and issues labeled [good first issue](https://github.com/fil-dum/canif/labels/good%20first%20issue) are a good place to start. Most code comments are in French; new ones can be in English.
 
 ## Known limitations
 

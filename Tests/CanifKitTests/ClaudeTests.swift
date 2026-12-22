@@ -162,6 +162,21 @@ import Testing
         #expect(IslandSample.claude(waiting: [2]).activity?.leadingKey != ClaudeState.ballsKey)
     }
 
+    /// « Masquer quand l'app de musique est devant »: la pochette quitte aussi l'île de Claude, et le
+    /// lecteur, le panneau du calendrier.
+    @Test func hiddenMusicLeavesClaudeAndCalendar() throws {
+        let alone = try #require(IslandSample.claude(working: [4]).activity)
+        let music = IslandSample.music(), claude = IslandSample.claude(working: [4]) { $0.music = music }
+        let calendar = CalendarState(music: music)
+        #expect(try #require(claude.activity).trailingKey != alone.trailingKey)
+        #expect(calendar.duoPanel.id == "duo")
+        music.isHidden = true
+        #expect(try #require(claude.activity).trailingKey == alone.trailingKey)
+        #expect(calendar.duoPanel.id == "calendar")
+        music.isHidden = false
+        #expect(try #require(claude.activity).trailingKey != alone.trailingKey)
+    }
+
     /// Deux avis de suite n'ont jamais la même clé: l'île passe de l'un à l'autre par un fondu.
     @Test func successiveNoticesHaveTheirOwnKeys() throws {
         let state = IslandSample.claude(working: [4, 12, 3]), a = state.sessions[0], b = state.sessions[1]

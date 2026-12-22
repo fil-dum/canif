@@ -23,12 +23,12 @@ extension CalendarState {
 
     /// La musique et la journée côte à côte.
     public var duoPanel: IslandPanel {
-        guard let music, music.track != nil else { return panel }
+        guard let music, music.track != nil, !music.isHidden else { return panel }
         return IslandPanel(id: "duo") { DuoPanel(state: self, music: music) }
     }
 
     /// Pendant une annonce: la journée, avec la musique si elle joue (observé).
-    private var eventPanel: IslandPanel { music?.track?.isPlaying == true ? duoPanel : panel }
+    private var eventPanel: IslandPanel { music?.isShowing == true ? duoPanel : panel }
 
     func eventColor(_ event: DayEvent) -> Color { event.color.readable.color }
 
@@ -63,7 +63,7 @@ private struct EventSymbol: View {
         if let current = state.agenda.current(at: state.now) {
             let color = state.eventColor(current.event)
             let isRunning = if case .running = current.phase { true } else { false }
-            let playing = state.music?.track?.isPlaying == true ? state.music : nil
+            let playing = state.music?.isShowing == true ? state.music : nil
             // La pochette, le pictogramme ou une autre pochette: toujours par un fondu.
             IslandSwap(playing.map { ArtworkID($0.artwork) }) { shown in
                 if shown != nil, let playing {
