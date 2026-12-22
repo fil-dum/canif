@@ -1,0 +1,6 @@
+"NSAudioCaptureUsageDescription" = "canif suit la musique avec son onde. Rien n'est enregistré.";
+"NSCalendarsFullAccessUsageDescription" = "canif montre tes prochains événements dans l'île.";
+"NSLocationUsageDescription" = "canif se sert de ta position pour la météo et le temps de trajet.";
+"NSLocationWhenInUseUsageDescription" = "canif se sert de ta position pour la météo et le temps de trajet.";
+"NSMicrophoneUsageDescription" = "canif entend ta dictée. L'audio reste sur ce Mac.";
+"NSAppleEventsUsageDescription" = "canif marque la chanson en cours comme favorite dans Music.";

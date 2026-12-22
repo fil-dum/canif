@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>canif</string>
+	<key>CFBundleExecutable</key>
+	<string>Canif</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.dumelix.canif</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>fr</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>Canif</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>canif marks the current song as a favorite in Music.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>canif follows the music with its waveform. Nothing is recorded.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>canif shows your upcoming events in the island.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>canif uses your location for weather and travel time.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>canif uses your location for weather and travel time.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>canif listens to your dictation. Audio stays on this Mac.</string>
+</dict>
+</plist>
