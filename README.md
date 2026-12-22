@@ -2,7 +2,7 @@
 
 A Mac app that brings small tools together around the notch: music, calendar, dictation, a shelf for files, volume, mouse. Everything lives in a black island attached to the notch, and opens with a click. (*Canif* is French for pocketknife.)
 
-https://github.com/user-attachments/assets/a5b0c76b-56de-45ee-adb3-27cd2249bfcd
+https://github.com/user-attachments/assets/5eba2194-4e5b-45cb-b01d-dfc2a0afdcbf
 
 ## What it does
 
