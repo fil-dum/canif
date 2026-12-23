@@ -1,5 +1,22 @@
 # What's New
 
+## 0.1.2
+
+Three fixes, all by [@ldubreuil04](https://github.com/ldubreuil04), canif's first outside contributor. Thank you!
+
+- Smooth scrolling now works with mice managed by Logi Options+ ([#13](https://github.com/fil-dum/canif/pull/13)).
+- Fixed: after a long dictation, a slow app no longer receives your previous clipboard instead of the text ([murmure#2](https://github.com/fil-dum/murmure/pull/2)).
+- Fixed: a word you correct just before sending a message now counts as a correction ([murmure#3](https://github.com/fil-dum/murmure/pull/3)).
+
+**Already have canif?** It updates by itself, or from Settings > About.
+
+**Installation**
+1. Download `Canif.zip` below and unzip it.
+2. Drag Canif to Applications and open it.
+3. macOS blocks the first launch (the app isn't notarized): System Settings > Privacy & Security > **Open Anyway**.
+
+Requires a Mac with Apple silicon and macOS 26 or later.
+
 ## 0.1.1
 
 One fix, and canif is now open to contributions.
